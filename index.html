@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Weston-super-Mare Swimming Club — Redesign Concept Preview</title>
+  <meta name="description" content="Temporary concept preview for updating the Weston-super-Mare Swimming Club website (wsmsc.co.uk) with SportsEngine Motion / GoMotion features." />
+  <style>
+    :root {
+      --brand: #c137ae;
+      --brand-dark: #9c248c;
+      --brand-soft: #fdf2fb;
+      --brand-ring: rgba(193, 55, 174, 0.25);
+      --navy: #0f2140;
+      --navy-mid: #1a3561;
+      --aqua: #0284c7;
+      --aqua-soft: #e0f2fe;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1140px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* Draft Preview Ribbon */
+    .preview-banner {
+      background: var(--navy);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .preview-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+    }
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(193, 55, 174, 0.25);
+      border: 1px solid rgba(244, 114, 226, 0.45);
+      color: #fde8fa;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-banner {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .btn-banner:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-banner[aria-pressed="true"] {
+      background: var(--brand);
+      border-color: #f0abfc;
+    }
+
+    /* GoMotion Module Overlay */
+    .gomotion-badge {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border: 1px solid rgba(193, 55, 174, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    body.show-modules .gomotion-badge { display: inline-flex; }
+    body.show-modules .module-wrap {
+      outline: 2px dashed rgba(193, 55, 174, 0.65);
+      outline-offset: -4px;
+    }
+
+    /* Header & Single-Row Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .crest-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--brand));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .brand-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+    .accred-chip {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--navy-mid);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .nav-desktop a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .nav-desktop a:hover {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.58rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 120ms ease, background 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-sm {
+      font-size: 0.8rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 0 1rem;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .mobile-drawer a:hover { background: var(--brand-soft); color: var(--brand-dark); }
+
+    @media (min-width: 980px) {
+      .nav-desktop { display: flex; }
+      .menu-toggle, .mobile-drawer { display: none !important; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0f2140 0%, #1a3561 52%, #5e1d67 100%);
+      color: #ffffff;
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -65px -10%;
+      height: 120px;
+      background: radial-gradient(ellipse at center, rgba(2, 132, 199, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+    .hero p {
+      margin: 0 0 1.5rem;
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      color: #e2e8f0;
+      max-width: 58ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-photo-slot {
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(2, 132, 199, 0.45), rgba(193, 55, 174, 0.38));
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .hero-photo-slot strong { font-size: 0.92rem; margin-top: 0.5rem; }
+    .hero-photo-slot span { font-size: 0.78rem; color: #e2e8f0; margin-top: 0.25rem; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      text-align: center;
+    }
+    .stat-tile {
+      background: rgba(15, 33, 64, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 0.65rem 0.4rem;
+    }
+    .stat-tile strong { display: block; font-size: 1.05rem; color: #f5d0fe; }
+    .stat-tile span { font-size: 0.74rem; color: #cbd5e1; }
+
+    /* Sections */
+    .section {
+      padding: clamp(2.5rem, 5vw, 3.75rem) 0;
+    }
+    .section-alt { background: var(--surface); border-block: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .section-head p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 62ch;
+    }
+
+    /* Pathways Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .pathway-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+    .pathway-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(193, 55, 174, 0.4);
+    }
+    .pathway-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-dark);
+    }
+    .pathway-card h3 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+    .pathway-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .text-action {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--brand-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-align: left;
+    }
+    .text-action:hover { text-decoration: underline; }
+
+    /* Events & Filter Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .filter-pill.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .events-stack {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .event-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .event-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      min-width: 240px;
+      flex: 1;
+    }
+    .date-box {
+      width: 58px;
+      flex-shrink: 0;
+      text-align: center;
+      background: var(--brand-soft);
+      border: 1px solid rgba(193, 55, 174, 0.25);
+      border-radius: 12px;
+      padding: 0.45rem 0.25rem;
+    }
+    .date-box .mon { font-size: 0.72rem; font-weight: 800; color: var(--brand-dark); letter-spacing: 0.05em; }
+    .date-box .day { font-size: 1.3rem; font-weight: 800; color: var(--navy); line-height: 1.1; }
+    .event-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .event-title-row h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+    .event-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: var(--aqua-soft);
+      color: #0369a1;
+    }
+    .event-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .job-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--navy-mid);
+    }
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn-attending {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    /* Two-column split (News + Results/Welfare) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 860px) {
+      .split-grid { grid-template-columns: 1.25fr 0.75fr; }
+    }
+    .news-list { display: grid; gap: 0.85rem; }
+    .news-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .news-date { font-size: 0.76rem; font-weight: 600; color: var(--brand-dark); }
+    .news-card h3 { margin: 0.25rem 0 0.35rem; font-size: 1rem; color: var(--navy); }
+    .news-card p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+
+    .results-list {
+      list-style: none;
+      margin: 0.85rem 0 0;
+      padding: 0;
+    }
+    .results-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+    .welfare-card {
+      margin-top: 1rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .welfare-card h3 { margin: 0 0 0.25rem; font-size: 0.95rem; color: #78350f; }
+    .welfare-card p { margin: 0; font-size: 0.84rem; color: #92400e; }
+
+    /* Vision Mission Values + Video */
+    .vmv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .vmv-card {
+      border-top: 4px solid var(--brand);
+    }
+    .vmv-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-dark);
+    }
+    .vmv-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .draft-note {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #9a3412;
+      background: #ffedd5;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .video-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .video-wrap { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Sponsors */
+    .sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+    }
+    .sponsor-slot {
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 1.25rem 0.75rem;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sponsor-slot.cta-slot {
+      border-color: rgba(193, 55, 174, 0.45);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      cursor: pointer;
+    }
+
+    /* Committee Review Checklist */
+    .review-box {
+      background: linear-gradient(135deg, #fdf2fb, #eff6ff);
+      border: 1px solid rgba(193, 55, 174, 0.28);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+    .review-box h2 { margin: 0 0 0.4rem; font-size: 1.25rem; color: var(--navy); }
+    .review-box p { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.75rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .checklist strong { display: block; color: var(--navy); margin-bottom: 0.2rem; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 2.75rem 0 2rem;
+      font-size: 0.86rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.75rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .site-footer h3 {
+      margin: 0 0 0.65rem;
+      color: #ffffff;
+      font-size: 0.92rem;
+    }
+    .site-footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .site-footer a { text-decoration: none; color: #cbd5e1; }
+    .site-footer a:hover { color: #f5d0fe; text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* Native Modal Dialog */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0;
+      width: min(480px, 92vw);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      color: var(--text);
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .dialog-head h3 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+    .dialog-close {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+    .dialog-body { padding: 1.25rem; font-size: 0.88rem; }
+    .form-field { display: grid; gap: 0.3rem; margin-bottom: 0.85rem; }
+    .form-field label { font-weight: 600; font-size: 0.82rem; color: var(--navy); }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+    }
+    .demo-notice {
+      background: var(--brand-soft);
+      border: 1px solid rgba(193, 55, 174, 0.25);
+      color: var(--brand-dark);
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+    }
+    .shift-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Draft Concept Banner -->
+  <div class="preview-banner">
+    <div class="container preview-banner-inner">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;">
+        <span class="preview-pill">DRAFT CONCEPT PREVIEW</span>
+        <span>Temporary mockup for feedback &mdash; does not affect live <strong>wsmsc.co.uk</strong></span>
+      </div>
+      <div class="preview-controls">
+        <button id="toggleModulesBtn" type="button" class="btn-banner" aria-pressed="false">
+          Show GoMotion Admin Modules
+        </button>
+        <a href="#committee-feedback" class="btn-banner">Feedback Checklist &darr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Single-Row Navigation -->
+  <header class="site-header module-wrap">
+    <div class="container">
+      <div style="padding-top:0.4rem;">
+        <span class="gomotion-badge">GoMotion Permission: Website Editing (Header, Account Bar &amp; Navigation)</span>
+      </div>
+      <div class="header-top">
+        <a href="#top" class="brand-lockup">
+          <div class="crest-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 2L4 5v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V5l-8-3z"/>
+              <path d="M7.5 14c1.2-.9 2.4-.9 3.6 0s2.4.9 3.6 0 2.4-.9 3.6 0"/>
+              <path d="M8.5 10.8c1-.7 2-.7 3 0s2 .7 3 0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Weston-super-Mare Swimming Club</div>
+            <div class="brand-meta">
+              <span>Est. 1880</span>
+              <span class="accred-chip">Swim England Affiliated</span>
+              <span class="accred-chip">SwimMark Essential</span>
+            </div>
+          </div>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a href="#pathways">Pathways</a>
+          <a href="#events">Events &amp; Galas</a>
+          <a href="#news-times">News &amp; Times</a>
+          <a href="#about">About &amp; Values</a>
+          <a href="#welfare">Welfare</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-primary btn-sm" href="https://www.wsmsc.co.uk/Login5.jsp" target="_blank" rel="noopener noreferrer">
+            Member Sign In
+          </a>
+          <button id="menuToggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <a href="#pathways">Club Pathways (Squads, Masters, LTS &amp; Water Polo)</a>
+        <a href="#events">Upcoming Events &amp; Galas</a>
+        <a href="#news-times">Latest News &amp; Top Times</a>
+        <a href="#about">Vision, Mission &amp; Values</a>
+        <a href="#welfare">Welfare &amp; Safeguarding</a>
+        <a href="#contact">Contact &amp; Pool Venues</a>
+        <a href="#committee-feedback">Committee Feedback Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero module-wrap">
+      <div class="container">
+        <span class="gomotion-badge">GoMotion Permission: Website Editing (Hero Banner &amp; CTA Links to Online Registration)</span>
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">Competitive Swimming &bull; Masters &bull; Learn to Swim &bull; Water Polo</div>
+            <h1>Weston-super-Mare Swimming Club &mdash; Est. 1880</h1>
+            <p>
+              From your child's first confident strokes in Learn to Swim through county, regional and national squads, friendly Masters (18+), and competitive Water Polo &mdash; there is a lane for every swimmer at WSMSC.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-open-enquiry="Competitive Squad Trial">Book a Trial / Join Club</button>
+              <button type="button" class="btn btn-ghost-light" data-open-enquiry="WSMSC Learn to Swim">Learn to Swim Enquiry</button>
+              <a href="#events" class="btn btn-ghost-light">Upcoming Galas &amp; Events</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-photo-slot">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <circle cx="8.5" cy="10.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 19"/>
+              </svg>
+              <strong>High-Res Club Photo Banner (1200px+ wide)</strong>
+              <span>Replace the current stretched thumbnail carousel with 3&ndash;5 sharp squad, LTS &amp; water polo photos</span>
+            </div>
+            <div class="stats-row">
+              <div class="stat-tile">
+                <strong>145+ yrs</strong>
+                <span>Club Heritage</span>
+              </div>
+              <div class="stat-tile">
+                <strong>4</strong>
+                <span>Aquatic Pathways</span>
+              </div>
+              <div class="stat-tile">
+                <strong>OnDeck</strong>
+                <span>Member App Sync</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Club Pathways -->
+    <section id="pathways" class="section module-wrap">
+      <div class="container">
+        <span class="gomotion-badge">GoMotion Permission: Website Editing + Classes / Online Registration</span>
+        <div class="section-head">
+          <div>
+            <h2>Find Your Pathway</h2>
+            <p>Clear routes for prospective families and adult swimmers, linking directly into GoMotion's online enquiry and registration tools.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <article class="card pathway-card">
+            <div>
+              <div class="pathway-tag">Age Group &amp; Youth</div>
+              <h3>Competitive Swimming</h3>
+              <p>Structured squad training developing stroke technique, stamina and race skills from club time trials to County, Regional and National level.</p>
+            </div>
+            <button type="button" class="text-action" data-open-enquiry="Competitive Squad Trial">Book a Squad Trial &rarr;</button>
+          </article>
+
+          <article class="card pathway-card">
+            <div>
+              <div class="pathway-tag">Adults 18+</div>
+              <h3>Masters Swimming</h3>
+              <p>Fitness, coached sessions and optional competition for adult swimmers of varying speeds &mdash; with the emphasis on fun and community.</p>
+            </div>
+            <button type="button" class="text-action" data-open-enquiry="Masters Swimming (18+)">Enquire About Masters &rarr;</button>
+          </article>
+
+          <article class="card pathway-card">
+            <div>
+              <div class="pathway-tag">Beginners</div>
+              <h3>WSMSC Learn to Swim</h3>
+              <p>Delivering the Swim England Learn to Swim pathway in a safe, supportive environment with a clear bridge into club squads.</p>
+            </div>
+            <button type="button" class="text-action" data-open-enquiry="WSMSC Learn to Swim">Submit LTS Enquiry &rarr;</button>
+          </article>
+
+          <article class="card pathway-card">
+            <div>
+              <div class="pathway-tag">Mini, Junior &amp; Senior</div>
+              <h3>Water Polo</h3>
+              <p>Fast-paced team sessions, ball skills and competitive local league fixtures for Mini, Junior and Senior players.</p>
+            </div>
+            <button type="button" class="text-action" data-open-enquiry="Water Polo (Mini / Junior / Senior)">Try Water Polo &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events & Volunteer Job Signups -->
+    <section id="events" class="section section-alt module-wrap">
+      <div class="container">
+        <span class="gomotion-badge">GoMotion Permission: Events (#/calendar-team-events) + Job Signups</span>
+        <div class="section-head">
+          <div>
+            <h2>Upcoming Events, Galas &amp; Volunteer Shifts</h2>
+            <p>Powered by GoMotion Team Events &mdash; showing real near-term activity, online <strong>Attend / Decline</strong> declarations, and parent volunteer job signups synced to the OnDeck app.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="https://www.wsmsc.co.uk/page/events" target="_blank" rel="noopener noreferrer">
+            Full Club Calendar &rarr;
+          </a>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="Filter upcoming events">
+          <button type="button" class="filter-pill active" data-filter="all">All Upcoming (4)</button>
+          <button type="button" class="filter-pill" data-filter="gala">Galas &amp; Meets</button>
+          <button type="button" class="filter-pill" data-filter="polo">Water Polo</button>
+          <button type="button" class="filter-pill" data-filter="club">Trials &amp; Club</button>
+        </div>
+
+        <div class="events-stack">
+          <article class="event-item" data-cat="gala">
+            <div class="event-left">
+              <div class="date-box">
+                <div class="mon">JAN</div>
+                <div class="day">17</div>
+              </div>
+              <div>
+                <div class="event-title-row">
+                  <h3>Somerset ASA 2027 County Championships</h3>
+                  <span class="event-badge">County Gala</span>
+                </div>
+                <div class="event-meta">17 Jan &ndash; 07 Feb 2027 &bull; Millfield / Hutton Moor &bull; Entries via GoMotion &amp; OnDeck</div>
+                <div class="job-pill">Volunteer Shifts: 4 of 6 Officials &amp; Team Managers filled</div>
+              </div>
+            </div>
+            <div class="event-actions">
+              <button type="button" class="btn btn-primary btn-sm rsvp-btn" data-event="Somerset County Championships">Attend / Decline</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-jobs="Somerset ASA 2027 County Championships">Volunteer Shifts</button>
+            </div>
+          </article>
+
+          <article class="event-item" data-cat="club">
+            <div class="event-left">
+              <div class="date-box">
+                <div class="mon">DEC</div>
+                <div class="day">20</div>
+              </div>
+              <div>
+                <div class="event-title-row">
+                  <h3>Club Winter Time Trials &amp; Relays</h3>
+                  <span class="event-badge">All Squads</span>
+                </div>
+                <div class="event-meta">Example Event &bull; 16:30 &ndash; 19:00 &bull; Home Pool</div>
+                <div class="job-pill">Volunteer Shifts: 8 of 8 Timekeepers filled</div>
+              </div>
+            </div>
+            <div class="event-actions">
+              <button type="button" class="btn btn-primary btn-sm rsvp-btn" data-event="Club Winter Time Trials">Attend / Decline</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-open-jobs="Club Winter Time Trials">Volunteer Shifts</button>
+            </div>
+          </article>
+
+          <article class="event-item" data-cat="polo">
+            <div class="event-left">
+              <div class="date-box">
+                <div class="mon">JAN</div>
+                <div class="day">10</div>
+              </div>
+              <div>
+                <div class="event-title-row">
+                  <h3>Mini &amp; Junior Water Polo Fixture</h3>
+                  <span class="event-badge">Water Polo</span>
+                </div>
+                <div class="event-meta">Example Event &bull; 18:00 &ndash; 20:00 &bull; Home Pool &bull; Squad selection in OnDeck</div>
+              </div>
+            </div>
+            <div class="event-actions">
+              <button type="button" class="btn btn-primary btn-sm rsvp-btn" data-event="Water Polo Fixture">Attend / Decline</button>
+            </div>
+          </article>
+
+          <article class="event-item" data-cat="club">
+            <div class="event-left">
+              <div class="date-box">
+                <div class="mon">JAN</div>
+                <div class="day">14</div>
+              </div>
+              <div>
+                <div class="event-title-row">
+                  <h3>New Swimmer Assessment &amp; Trial Evening</h3>
+                  <span class="event-badge">Public Signup</span>
+                </div>
+                <div class="event-meta">Example Event &bull; 18:15 &ndash; 19:00 &bull; Open to Youth &amp; Masters newcomers</div>
+              </div>
+            </div>
+            <div class="event-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-open-enquiry="New Swimmer Assessment Evening">Register Online</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Club News + Meet Results / Top Times + Safeguarding -->
+    <section id="news-times" class="section">
+      <div class="container split-grid">
+        <div class="module-wrap" style="padding:0.25rem;">
+          <span class="gomotion-badge">GoMotion Permission: News Widget (Replaces blank purple strip)</span>
+          <div class="section-head" style="margin-bottom:1.15rem;">
+            <div>
+              <h2>Latest Club News</h2>
+              <p>Keep the club feeling active with gala write-ups, term dates and volunteer shout-outs.</p>
+            </div>
+          </div>
+
+          <div class="news-list">
+            <article class="news-card">
+              <div class="news-date">Example Post &bull; Gala Report</div>
+              <h3>24 New Personal Bests at the Winter Open Meet</h3>
+              <p>Congratulations to all 18 WSMSC swimmers who competed last weekend, achieving 6 new Somerset County qualifying times.</p>
+            </article>
+            <article class="news-card">
+              <div class="news-date">Example Post &bull; Learn to Swim</div>
+              <h3>Spring Term Learn to Swim Spaces Now Open</h3>
+              <p>Spaces are now available across Stages 1&ndash;7. Use the online LTS enquiry form to join our waiting list or book an assessment.</p>
+            </article>
+            <article class="news-card">
+              <div class="news-date">Example Post &bull; Club Standards</div>
+              <h3>SwimMark Essential Club Accreditation</h3>
+              <p>Thank you to our coaches, welfare officers, officials and parent helpers for maintaining high standards across every session.</p>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <div class="card module-wrap">
+            <span class="gomotion-badge">GoMotion Permission: Meet Results &amp; Top Times</span>
+            <h2 style="margin:0 0 0.35rem;font-size:1.2rem;color:var(--navy);">Meet Results &amp; Top Times</h2>
+            <p style="margin:0;font-size:0.86rem;color:var(--muted);">
+              Connect imported gala results, County qualifying cuts, Club Records, or your club's Swim Times Dashboard right from the homepage.
+            </p>
+            <ul class="results-list">
+              <li>
+                <strong>Club Records (SC &amp; LC)</strong>
+                <span style="color:var(--brand-dark);font-weight:700;">GoMotion Records</span>
+              </li>
+              <li>
+                <strong>Somerset County 2027 Cuts</strong>
+                <span style="color:var(--brand-dark);font-weight:700;">Qualifiers Guide</span>
+              </li>
+              <li>
+                <strong>Individual Swimmer PBs</strong>
+                <span style="color:var(--brand-dark);font-weight:700;">OnDeck / Dashboard</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside id="welfare" class="welfare-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" style="flex-shrink:0;margin-top:2px;" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <div>
+              <h3>Safeguarding &amp; Poolside Photography</h3>
+              <p>
+                No unauthorised photography or video recording is permitted poolside. Moving this into a clear callout (instead of a huge top-of-page poster) keeps safeguarding visible without hiding the welcome message.
+                <a href="https://www.wsmsc.co.uk/page/custom-page1" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;display:inline-block;margin-top:0.35rem;">View Welfare &amp; Policies &rarr;</a>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision, Mission & Values + Responsive Club Video -->
+    <section id="about" class="section section-alt module-wrap">
+      <div class="container">
+        <span class="gomotion-badge">GoMotion Permission: Website Editing (Replaces typo images &amp; fixed-width video)</span>
+        <div class="section-head">
+          <div>
+            <h2>Our Vision, Mission &amp; Values</h2>
+            <p>Converted from flat images (fixing the &ldquo;MISSON&rdquo; typo and duplicated Values text) into clean, accessible cards that read properly on phones.</p>
+          </div>
+        </div>
+
+        <div class="vmv-grid">
+          <div class="card vmv-card">
+            <h3>Vision</h3>
+            <p>To inspire a lifelong love of aquatics across Weston-super-Mare and help every member reach their personal potential.</p>
+          </div>
+          <div class="card vmv-card">
+            <h3>Mission</h3>
+            <p>To provide safe, inclusive opportunities for young people and adults to participate and progress in swimming and water polo.</p>
+          </div>
+          <div class="card vmv-card">
+            <h3>Values</h3>
+            <p>Inclusivity, respect, safeguarding first, sportsmanship, and celebrating personal effort alongside competitive success.</p>
+            <span class="draft-note">Draft &mdash; Committee input needed</span>
+          </div>
+        </div>
+
+        <div class="card video-wrap">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/9YX2g6Z2hKI"
+              title="Weston-super-Mare Swimming Club Video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div>
+            <div class="pathway-tag">Responsive Video Fix</div>
+            <h3 style="margin:0.35rem 0 0.5rem;font-size:1.2rem;color:var(--navy);">See WSMSC in Action</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+              Your existing club YouTube video is kept right here, wrapped in a responsive 16:9 frame so it scales cleanly on mobile phones instead of overflowing off the edge of the screen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors & Committee Feedback Checklist -->
+    <section class="section">
+      <div class="container" style="display:grid;gap:2.5rem;">
+        <div class="module-wrap" style="padding:0.25rem;">
+          <span class="gomotion-badge">GoMotion Permission: Website Editing (Sponsors &amp; Partners Widget)</span>
+          <div class="section-head" style="margin-bottom:1.1rem;">
+            <div>
+              <h2>Club Sponsors &amp; Partners</h2>
+              <p>Populates the currently blank sponsors area on the homepage &mdash; ideal for thanking local supporters or attracting kit sponsors.</p>
+            </div>
+          </div>
+          <div class="sponsors-grid">
+            <div class="sponsor-slot">Local Business Sponsor 1</div>
+            <div class="sponsor-slot">Local Business Sponsor 2</div>
+            <div class="sponsor-slot">Kit &amp; Equipment Partner</div>
+            <button type="button" class="sponsor-slot cta-slot" data-open-enquiry="Club Sponsorship Enquiry">Become a Club Sponsor &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Committee Feedback Box -->
+        <div id="committee-feedback" class="review-box">
+          <h2>Questions for Committee &amp; Member Feedback</h2>
+          <p>When sharing this temporary preview link with others, here are the 5 quick decisions to gather input on before making changes to <strong>wsmsc.co.uk</strong>:</p>
+          <ul class="checklist">
+            <li>
+              <strong>1. Layout &amp; First Impression</strong>
+              Does this compact header, single-row menu and &ldquo;Book a Trial / Join&rdquo; hero feel clearer for new parents?
+            </li>
+            <li>
+              <strong>2. Update inside GoMotion vs. Separate Site</strong>
+              Should we apply these improvements inside GoMotion, or build a standalone site linking to GoMotion for Member Sign In?
+            </li>
+            <li>
+              <strong>3. Club Values &amp; Copy</strong>
+              What exact Club Values should replace the currently duplicated Mission text?
+            </li>
+            <li>
+              <strong>4. GoMotion Features to Activate</strong>
+              Who will manage Club News, near-term Events, and Volunteer Job Signups (and do we need GoMotion Admin roles assigned)?
+            </li>
+            <li>
+              <strong>5. Photos, Pool Venues &amp; Contacts</strong>
+              Which 3&ndash;5 high-res photos, pool addresses, and official club contact emails should appear in the hero and footer?
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Populated Footer -->
+  <footer id="contact" class="site-footer module-wrap">
+    <div class="container">
+      <span class="gomotion-badge" style="margin-bottom:1rem;">GoMotion Permission: Website Editing (Footer Contact Us &amp; Social Links)</span>
+      <div class="footer-grid">
+        <div>
+          <h3>Weston-super-Mare Swimming Club</h3>
+          <p style="margin:0;line-height:1.6;">
+            Established 1880. Swim England Affiliated &amp; SwimMark Essential Club serving Weston-super-Mare and North Somerset.
+          </p>
+        </div>
+        <div>
+          <h3>Pool Venues &amp; Contacts</h3>
+          <ul>
+            <li>Main Pool: Hutton Moor Leisure Centre <em>(confirm venues)</em></li>
+            <li>Membership &amp; Trials: <em>membership@wsmsc.co.uk (TBD)</em></li>
+            <li>Welfare Officer: <em>welfare@wsmsc.co.uk (TBD)</em></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Governance &amp; Policies</h3>
+          <ul>
+            <li><a href="https://www.wsmsc.co.uk/page/custom-page1" target="_blank" rel="noopener noreferrer">Welfare &amp; Safeguarding</a></li>
+            <li><a href="https://www.wsmsc.co.uk/page/parents" target="_blank" rel="noopener noreferrer">Constitution, Policies &amp; Codes of Conduct</a></li>
+            <li><a href="https://www.wsmsc.co.uk/page/parents" target="_blank" rel="noopener noreferrer">Job Description Library <em>(fix slug typo)</em></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Members &amp; Social</h3>
+          <ul>
+            <li><a href="https://www.wsmsc.co.uk/Login5.jsp" target="_blank" rel="noopener noreferrer">GoMotion Member Portal</a></li>
+            <li><a href="https://www.wsmsc.co.uk/page/events" target="_blank" rel="noopener noreferrer">Team Events &amp; OnDeck App</a></li>
+            <li><a href="https://www.wsmsc.co.uk/page/contact-us" target="_blank" rel="noopener noreferrer">Current Contact Page</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Draft preview hosted for WSMSC review &mdash; official site remains wsmsc.co.uk</span>
+        <span>Built to align with SportsEngine Motion / GoMotion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Enquiry Preview Dialog -->
+  <dialog id="enquiryDialog" aria-labelledby="enquiryTitle">
+    <div class="dialog-head">
+      <h3 id="enquiryTitle">Trial / Club Enquiry Preview</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close dialog">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="demo-notice">
+        <strong>Preview Mode:</strong> On the live site, this links straight to your GoMotion Online Registration or LTS Enquiry Form.
+      </div>
+      <form id="enquiryForm">
+        <div class="form-field">
+          <label for="pathwaySelect">Pathway / Topic</label>
+          <select id="pathwaySelect">
+            <option>Competitive Squad Trial</option>
+            <option>WSMSC Learn to Swim</option>
+            <option>Masters Swimming (18+)</option>
+            <option>Water Polo (Mini / Junior / Senior)</option>
+            <option>New Swimmer Assessment Evening</option>
+            <option>Club Sponsorship Enquiry</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="swimmerName">Swimmer / Contact Name</label>
+          <input id="swimmerName" type="text" placeholder="e.g. Alex Taylor" required />
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">Email Address</label>
+          <input id="contactEmail" type="email" placeholder="parent@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="notes">Current Stage / Experience</label>
+          <textarea id="notes" rows="2" placeholder="Age, current Swim England stage, or previous club..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-dialog>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Preview Submit</button>
+        </div>
+      </form>
+      <div id="enquirySuccess" style="display:none;padding:0.75rem;border-radius:10px;background:var(--success-soft);color:var(--success);font-weight:600;">
+        Demo submission captured! On the live site this would notify the membership/LTS team in GoMotion.
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Volunteer Job Signups Dialog -->
+  <dialog id="jobsDialog" aria-labelledby="jobsTitle">
+    <div class="dialog-head">
+      <h3 id="jobsTitle">Volunteer Job Signups Preview</h3>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close dialog">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <div class="demo-notice">
+        <strong>GoMotion Job Signups:</strong> Parents can claim volunteer roles directly from an event listing without manual spreadsheets.
+      </div>
+      <div id="jobsEventName" style="font-weight:700;color:var(--navy);margin-bottom:0.5rem;"></div>
+      <div class="shift-row">
+        <div><strong>Timekeeper (Session 1)</strong><div style="font-size:0.78rem;color:var(--muted);">2 of 4 slots open</div></div>
+        <button type="button" class="btn btn-primary btn-sm claim-shift">Claim Shift</button>
+      </div>
+      <div class="shift-row">
+        <div><strong>Team Manager (Poolside)</strong><div style="font-size:0.78rem;color:var(--muted);">1 of 2 slots open &bull; DBS required</div></div>
+        <button type="button" class="btn btn-primary btn-sm claim-shift">Claim Shift</button>
+      </div>
+      <div class="shift-row" style="border-bottom:0;">
+        <div><strong>Judge Level 1</strong><div style="font-size:0.78rem;color:var(--muted);">Filled (2 of 2)</div></div>
+        <span style="font-size:0.78rem;font-weight:700;color:var(--success);">Filled</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Toggle GoMotion Admin Module Badges
+    const toggleModulesBtn = document.getElementById('toggleModulesBtn');
+    toggleModulesBtn.addEventListener('click', () => {
+      const enabled = document.body.classList.toggle('show-modules');
+      toggleModulesBtn.setAttribute('aria-pressed', String(enabled));
+      toggleModulesBtn.textContent = enabled ? 'Hide GoMotion Admin Modules' : 'Show GoMotion Admin Modules';
+    });
+
+    // Mobile Menu Drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Event Category Filters
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const eventItems = document.querySelectorAll('.event-item');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const cat = pill.dataset.filter;
+        filterPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        eventItems.forEach(item => {
+          item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+
+    // Demo Attend / Decline toggle
+    document.querySelectorAll('.rsvp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const attending = btn.classList.toggle('btn-attending');
+        btn.classList.toggle('btn-primary', !attending);
+        btn.textContent = attending ? 'Attending (Demo)' : 'Attend / Decline';
+      });
+    });
+
+    // Dialog helpers (light dismiss on backdrop click)
+    const enquiryDialog = document.getElementById('enquiryDialog');
+    const pathwaySelect = document.getElementById('pathwaySelect');
+    const enquiryForm = document.getElementById('enquiryForm');
+    const enquirySuccess = document.getElementById('enquirySuccess');
+    const jobsDialog = document.getElementById('jobsDialog');
+    const jobsEventName = document.getElementById('jobsEventName');
+
+    document.querySelectorAll('[data-open-enquiry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pathwaySelect.value = btn.dataset.openEnquiry;
+        enquiryForm.style.display = '';
+        enquirySuccess.style.display = 'none';
+        enquiryDialog.showModal();
+      });
+    });
+
+    enquiryForm.addEventListener('submit', e => {
+      e.preventDefault();
+      enquiryForm.style.display = 'none';
+      enquirySuccess.style.display = 'block';
+    });
+
+    document.querySelectorAll('[data-open-jobs]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        jobsEventName.textContent = btn.dataset.openJobs;
+        jobsDialog.showModal();
+      });
+    });
+
+    document.querySelectorAll('.claim-shift').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const claimed = btn.classList.toggle('btn-attending');
+        btn.classList.toggle('btn-primary', !claimed);
+        btn.textContent = claimed ? 'Claimed (Demo)' : 'Claim Shift';
+      });
+    });
+
+    document.querySelectorAll('[data-close-dialog]').forEach(btn => {
+      btn.addEventListener('click', () => btn.closest('dialog').close());
+    });
+
+    [enquiryDialog, jobsDialog].forEach(dlg => {
+      dlg.addEventListener('click', e => {
+        const rect = dlg.getBoundingClientRect();
+        const inside = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+        if (!inside) dlg.close();
+      });
+    });
+  </script>
+</body>
+</html>
